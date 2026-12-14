@@ -16,14 +16,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  prep:
-    runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.t.outputs.tag }}
-    steps:
-      - id: t
-        run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
+  ## ---- CI ---- 
   code-quality:
     uses: ./.github/workflows/code-quality.yml
 
@@ -45,19 +39,12 @@ jobs:
     uses: ./.github/workflows/code-tests.yml
 
   docker-push:
-    if: github.event_name != 'pull_request'
-    needs: [prep, code-quality, code-tests, sonar-qube, docker-checks, dependency-checks, secret-scanning]
     uses: ./.github/workflows/docker-push.yml
-    with:
-      image_tag: ${{ needs.prep.outputs.tag }}
+    needs: [prep, code-quality, code-tests, sonar-qube, docker-checks, dependency-checks, secret-scanning]
     secrets: inherit
  
-  gitops-bumps:
-    if: github.event_name != 'pull_request'
-    needs: [prep, docker-push]
-    permissions:
-      contents: write
-    uses: ./.github/workflows/gitops-bump.yml
-    with:
-      image_tag: ${{ needs.prep.outputs.tag }}
-  
+  ## ---- CD ----
+  deploy:
+  needs: [docker-push]
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
