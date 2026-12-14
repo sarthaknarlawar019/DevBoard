@@ -14,7 +14,7 @@ jobs:
       - name: Copy Example Env to main Env
         run: cp .env.example .env
 
-      - name: DOcker Setup [Login]
+      - name: Docker Setup [Login]
         uses: docker/login-action@v4
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}

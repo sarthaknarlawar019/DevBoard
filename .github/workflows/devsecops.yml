@@ -45,6 +45,6 @@ jobs:
  
   ## ---- CD ----
   deploy:
-  needs: [docker-push]
+    needs: [docker-push]
     uses: ./.github/workflows/deploy.yml
     secrets: inherit
