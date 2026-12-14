@@ -39,12 +39,18 @@ jobs:
     uses: ./.github/workflows/code-tests.yml
 
   docker-push:
+    if: github.event_name != 'pull_request'
     uses: ./.github/workflows/docker-push.yml
     needs: [code-quality, code-tests, sonar-qube, docker-checks, dependency-checks, secret-scanning]
     secrets: inherit
- 
+    with:
+      image_tag: sha-${{ github.sha }}
+
   ## ---- CD ----
   deploy:
+    if: github.event_name != 'pull_request'
     needs: [docker-push]
     uses: ./.github/workflows/deploy.yml
+    with:
+      image_tag: sha-${{ github.sha }}
     secrets: inherit
