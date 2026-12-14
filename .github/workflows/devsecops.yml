@@ -26,3 +26,7 @@ jobs:
 
   code_quality:
     uses: ./.github/workflows/code-quality.yml
+  secrets-scanning:
+    uses: ./.github/workflows/secret-scanning.yml
+  dependency-checks:
+    uses: ./.github/workflows/dependency-scan.yml
