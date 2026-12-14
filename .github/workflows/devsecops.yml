@@ -24,10 +24,10 @@ jobs:
       - id: t
         run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
-  code_quality:
+  code-quality:
     uses: ./.github/workflows/code-quality.yml
 
-  secrets-scanning:
+  secret-scanning:
     uses: ./.github/workflows/secret-scanning.yml
 
   dependency-checks:
@@ -41,7 +41,7 @@ jobs:
     uses: ./.github/workflows/sonar-scan.yml
     secrets: inherit
 
-  code-test:
+  code-tests:
     uses: ./.github/workflows/code-tests.yml
 
   docker-push:
