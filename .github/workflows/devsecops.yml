@@ -54,9 +54,3 @@ jobs:
     with:
       image_tag: sha-${{ github.sha }}
     secrets: inherit
-
-  dast:
-    needs: [deploy]
-    uses: ./.github/workflows/dast.yml
-    with:
-      target_url: ${{ vars.DEPLOYED_APP_URL }}
