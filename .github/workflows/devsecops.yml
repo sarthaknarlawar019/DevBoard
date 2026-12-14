@@ -52,4 +52,12 @@ jobs:
       image_tag: ${{ needs.prep.outputs.tag }}
     secrets: inherit
  
+  gitops-bumps:
+    if: github.event_name != 'pull_request'
+    needs: [prep, docker-push]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/gitops-bump.yml
+    with:
+      image_tag: ${{ needs.prep.outputs.tag }}
   
