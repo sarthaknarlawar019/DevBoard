@@ -40,7 +40,7 @@ jobs:
 
   docker-push:
     uses: ./.github/workflows/docker-push.yml
-    needs: [prep, code-quality, code-tests, sonar-qube, docker-checks, dependency-checks, secret-scanning]
+    needs: [code-quality, code-tests, sonar-qube, docker-checks, dependency-checks, secret-scanning]
     secrets: inherit
  
   ## ---- CD ----
