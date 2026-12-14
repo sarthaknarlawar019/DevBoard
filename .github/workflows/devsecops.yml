@@ -40,5 +40,16 @@ jobs:
   sonar-qube:
     uses: ./.github/workflows/sonar-scan.yml
     secrets: inherit
+
+  code-test:
+    uses: ./.github/workflows/code-tests.yml
+
+  docker-push:
+    if: github.event_name != 'pull_request'
+    needs: [prep, code-quality, code-tests, sonar-qube, docker-checks, dependency-checks, secret-scanning]
+    uses: ./.github/workflows/docker-push.yml
+    with:
+      image_tag: ${{ needs.prep.outputs.tag }}
+    secrets: inherit
  
   
